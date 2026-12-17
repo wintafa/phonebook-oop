@@ -12,7 +12,11 @@
 | `task/1-console` | Консоль, проверки, поиск, сортировка, файл | `task/0-architecture` |
 | `task/2-qt-postgresql` | Qt, PostgreSQL, выбор хранилища, отчёт | `task/1-console` |
 
-Ветки локальные. Удалённые Pull Request нужно создать в своём репозитории и оставить открытыми до принятия преподавателем. Подробнее: `docs/SUBMISSION.md`.
+Репозиторий: https://github.com/wintafa/phonebook-oop. Полная программа находится в ветке `task/2-qt-postgresql`. В `main` оставлена начальная точка: этапы ещё не приняты и не слиты.
+
+Созданы и оставлены открытыми три Pull Request: [архитектура #1](https://github.com/wintafa/phonebook-oop/pull/1), [консоль #2](https://github.com/wintafa/phonebook-oop/pull/2), [Qt и PostgreSQL #3](https://github.com/wintafa/phonebook-oop/pull/3). Не закрывайте их до принятия преподавателем. Подробнее: `docs/SUBMISSION.md`.
+
+Отчёт: [PDF](report/report.pdf), [редактируемый DOCX](report/report.docx). На титульном листе нужно вписать ФИО, группу и преподавателя.
 
 Архитектура: `docs/ARCHITECTURE.md`.
 

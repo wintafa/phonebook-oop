@@ -4,3 +4,4 @@ config/local.conf
 data/*.pb
 data/*.tmp.*
 .DS_Store
+.env

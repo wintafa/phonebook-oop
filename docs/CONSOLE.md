@@ -3,7 +3,7 @@
 Необходимы C++17, CMake 3.21+ и ICU (uc, i18n). ICU используется для Unicode-регулярных выражений и сортировки кириллицы. Qt и PostgreSQL не нужны.
 
 ```sh
-cmake -S . -B build-console
+cmake -S . -B build-console -DPHONEBOOK_BUILD_GUI=OFF -DPHONEBOOK_WITH_POSTGRES=OFF
 cmake --build build-console --config Release
 ctest --test-dir build-console -C Release --output-on-failure
 ./build-console/phonebook_cli data/contacts.pb

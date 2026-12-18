@@ -20,7 +20,7 @@ PostgresContactRepository::PostgresContactRepository(const std::string& dsn) : c
     if (!connection_ || PQstatus(connection_.get()) != CONNECTION_OK)
         throw std::runtime_error("Не удалось подключиться к PostgreSQL. Проверьте адрес, базу, пользователя и пароль.");
     if (PQsetClientEncoding(connection_.get(), "UTF8") != 0) throw std::runtime_error("PostgreSQL: не удалось включить UTF-8");
-    // The supplied DSN can override connect_timeout; this is set on established SQL sessions.
+    // После подключения ограничиваем время SQL-запросов и ожидания блокировок.
     execute(connection_.get(), "SET statement_timeout = '10s'");
     execute(connection_.get(), "SET lock_timeout = '5s'");
     execute(connection_.get(), "BEGIN");

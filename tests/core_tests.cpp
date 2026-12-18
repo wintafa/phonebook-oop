@@ -110,7 +110,7 @@ int main() {
             check(fileService.all().empty(), "Отсутствующий файл = пустой справочник");
             auto c = sample(); c.address = "ул. Мира, дом 1, квартира \"А\"";
             fileService.add(c);
-            fileService.add(sample("Анна", "Смирнова")); // Second save replaces existing file.
+            fileService.add(sample("Анна", "Смирнова"));
         }
         {
             PhoneBookService fileService(std::make_unique<FileContactRepository>(path));
@@ -125,7 +125,7 @@ int main() {
             std::ofstream(path) << corrupt;
             rejects([&] { FileContactRepository(path).load(); });
         }
-        // A directory cannot be replaced by a file; verify original remains and temp is removed.
+        // Каталог вместо целевого файла позволяет проверить отказ замены и уборку временного файла.
         const auto occupied = temp / "occupied";
         std::filesystem::create_directory(occupied);
         rejects([&] { FileContactRepository(occupied).save({Validator::contact(sample())}); });

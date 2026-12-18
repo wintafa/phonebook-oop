@@ -28,7 +28,7 @@ int main() {
     if (!env || !*env) { std::cout << "SKIP: задайте PHONEBOOK_TEST_DSN для проверки реальной PostgreSQL\n"; return 77; }
     std::unique_ptr<PGconn, decltype(&PQfinish)> admin(PQconnectdb(env), &PQfinish);
     if (!admin || PQstatus(admin.get()) != CONNECTION_OK) { std::cerr << "Тестовая PostgreSQL недоступна\n"; return 1; }
-    // Never use existing application tables: all test changes are confined to a new schema.
+    // Отдельная схема изолирует тест от таблиц приложения.
     const std::string schema = "phonebook_test_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
     bool created = false;
     try {
@@ -48,7 +48,7 @@ int main() {
             auto loaded = PostgresContactRepository(dsn).load();
             check(loaded.size() == 1 && loaded[0].firstName == "Анна" && loaded[0].phones.size() == 1, "Редактирование и телефоны");
             check(loaded[0].birthDate.empty() && loaded[0].address == edited.address, "NULL-дата и защита параметров");
-            // Bypass domain validation deliberately: SQL constraint must roll back the preceding DELETE.
+            // Проверяем запись SQL-текста как значения, затем откат при нарушении UNIQUE.
             PostgresContactRepository direct(dsn);
             auto injection = loaded;
             injection[0].address = "'); DROP TABLE phonebook_contacts; --";

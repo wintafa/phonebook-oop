@@ -12,7 +12,7 @@ struct PhoneNumber {
 struct Contact {
     std::int64_t id = 0;
     std::string firstName, lastName, patronymic, address;
-    std::string birthDate; // Canonical YYYY-MM-DD or empty.
+    std::string birthDate; // ГГГГ-ММ-ДД; пустая строка означает, что дата не указана.
     std::string email;
     std::vector<PhoneNumber> phones;
 };

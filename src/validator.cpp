@@ -14,7 +14,7 @@
 namespace phonebook {
 namespace {
 icu::UnicodeString unicode(const std::string& text) {
-    // fromUTF8 replaces malformed bytes; reject them explicitly before conversion.
+    // fromUTF8 заменяет ошибочные байты, поэтому UTF-8 проверяется до преобразования.
     int32_t pos = 0;
     if (text.size() > static_cast<std::size_t>(INT32_MAX)) throw ValidationError("Слишком длинная строка");
     const auto size = static_cast<int32_t>(text.size());

@@ -52,7 +52,7 @@ std::vector<Contact> PhoneBookService::query(const SearchFilter& filter, Field s
     std::string phoneNeedle;
     const auto rawPhone = Validator::trim(filter.phone);
     for (char c : rawPhone) if (c >= '0' && c <= '9') phoneNeedle += c;
-    // Full Russian numbers entered as 8... and +7... have the same canonical prefix.
+    // Полный номер с префиксом 8 сопоставляется с сохранённым номером +7.
     if (phoneNeedle.size() == 11 && phoneNeedle.front() == '8') phoneNeedle.front() = '7';
     std::vector<Contact> result;
     for (const auto& c : contacts_) {

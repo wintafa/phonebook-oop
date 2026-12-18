@@ -1,67 +1,56 @@
 # Телефонный справочник
 
-Курсовая работа по ООП: C++17, консоль, Qt Widgets, файл и PostgreSQL.
+Курсовая работа по дисциплине «Объектно-ориентированное программирование».
 
-Исходное задание: https://docs.google.com/document/d/1FWagBMwmQerxwtdG2TFhHS1zN1_f2OkLmIbTwsb0HRs/edit
+Лебедев Герман Геннадьевич, группа 5130203/50202, СПбПУ Петра Великого.
 
-Разработка состоит из трёх последовательных этапов:
+Программа на C++17: консольная версия и интерфейс Qt Widgets. Контакты хранятся в текстовом файле или PostgreSQL. У контакта можно указать ФИО, адрес, дату рождения, email и несколько телефонов. Поддерживаются редактирование, удаление, поиск по нескольким полям и сортировка.
 
-| Ветка | Содержание | База Pull Request |
+**[Исходный код полной версии](https://github.com/wintafa/phonebook-oop/tree/task/2-qt-postgresql)**
+
+**[Отчёт PDF](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/report/report.pdf)**
+
+## Этапы работы
+
+| Задача | Ветка | Pull Request |
 |---|---|---|
-| `task/0-architecture` | Назначение классов и структура проекта | `main` |
-| `task/1-console` | Консоль, проверки, поиск, сортировка, файл | `task/0-architecture` |
-| `task/2-qt-postgresql` | Qt, PostgreSQL, выбор хранилища, отчёт | `task/1-console` |
+| 0. Классы и структура программы | `task/0-architecture` | [#1](https://github.com/wintafa/phonebook-oop/pull/1) |
+| 1. Консоль и хранение в файле, без Qt | `task/1-console` | [#2](https://github.com/wintafa/phonebook-oop/pull/2) |
+| 2. Qt, PostgreSQL и выбор хранилища | `task/2-qt-postgresql` | [#3](https://github.com/wintafa/phonebook-oop/pull/3) |
 
-Репозиторий: https://github.com/wintafa/phonebook-oop. Полная программа находится в ветке `task/2-qt-postgresql`. В `main` оставлена начальная точка: этапы ещё не приняты и не слиты.
+По условию задания PR остаются открытыми до приёмки. В `main` размещена эта страница; программа находится в ветках соответствующих задач.
 
-Созданы и оставлены открытыми три Pull Request: [архитектура #1](https://github.com/wintafa/phonebook-oop/pull/1), [консоль #2](https://github.com/wintafa/phonebook-oop/pull/2), [Qt и PostgreSQL #3](https://github.com/wintafa/phonebook-oop/pull/3). Не закрывайте их до принятия преподавателем. Подробнее: `docs/SUBMISSION.md`.
+## Сборка и запуск
 
-Отчёт: [PDF](report/report.pdf), [редактируемый DOCX](report/report.docx). Титульный лист заполнен: Лебедев Герман Геннадьевич, группа 5130203/50202, СПбПУ Петра Великого, преподаватель Йовановски Ненад.
-
-Архитектура: `docs/ARCHITECTURE.md`.
-
-## Быстрый запуск
-
-Все команды выполняются из корня проекта. Полная инструкция для macOS, Windows и Linux: `docs/BUILD.md`.
+Для полной версии нужны C++17, CMake 3.21+, ICU, Qt 6.4+ и libpq. Для графических тестов используется Qt Test. Сервер PostgreSQL нужен при выборе хранения в БД.
 
 ```sh
-cmake -S . -B build
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
-./build/phonebook_gui --config config/file.conf
+git clone --branch task/2-qt-postgresql https://github.com/wintafa/phonebook-oop.git
+cd phonebook-oop
 ```
 
-В Windows с Visual Studio используйте `build/Release/phonebook_gui.exe`. Консоль: `./build/phonebook_cli data/contacts.pb`.
+В macOS после установки зависимостей:
 
-Зависимости полной сборки: C++17, CMake 3.21+, ICU, Qt 6.4+ Widgets/Test и libpq. Сервер PostgreSQL нужен только для режима `storage=postgres`. Тест PostgreSQL без переменной `PHONEBOOK_TEST_DSN` явно пропускается; остальные проверки не требуют сервера.
+```sh
+./scripts/run-macos.sh
+```
 
-Сборка только консоли, без Qt и PostgreSQL:
+Команды установки, сборки для других ОС и настройки PostgreSQL: [инструкция запуска](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/BUILD.md).
+
+Для сборки консоли без Qt и PostgreSQL:
 
 ```sh
 cmake -S . -B build-console -DPHONEBOOK_BUILD_GUI=OFF -DPHONEBOOK_WITH_POSTGRES=OFF
 cmake --build build-console --config Release
+./build-console/phonebook_cli data/contacts.pb
 ```
 
-## Возможности
+В Windows исполняемый файл находится в `build-console/Release/phonebook_cli.exe`. При необходимости пути к библиотекам передаются в CMake, как описано в инструкции запуска.
 
-* Добавление, удаление и редактирование всех полей контакта.
-* Любое количество номеров с типами «рабочий», «домашний», «служебный».
-* Проверка ФИО, email, телефонов, адреса и дат; Unicode и кириллица.
-* Поиск по семи полям одновременно, без учёта регистра; сортировка в обоих направлениях.
-* Одинаковое ядро и формат файлов для консоли и Qt.
-* PostgreSQL через libpq: две связанные таблицы, SQL-параметры, транзакции.
-* Выбор хранения в конфигурации при запуске Qt. При недоступной БД программа сообщает об ошибке.
+## Устройство программы
 
-Программа предназначена для одного пользователя и одного работающего экземпляра. Переключение конфигурации выбирает другое хранилище; автоматический перенос контактов между файлом и БД не выполняется.
+Ядро содержит модель контакта, проверки данных и операции со справочником. Консоль и Qt используют одно ядро. Интерфейс `IContactRepository` отделяет работу с контактами от записи в файл или БД. Хранилище для Qt выбирается конфигурацией.
 
-## Что открыть для изучения
+Подробнее: [архитектура](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/ARCHITECTURE.md), [консольное меню](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/CONSOLE.md), [решения реализации](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/DEFENSE.md).
 
-| Файл | Содержание |
-|---|---|
-| `docs/ARCHITECTURE.md` | Структура классов и решения по ООП |
-| `docs/BUILD.md` | Установка зависимостей, запуск, PostgreSQL |
-| `docs/DEFENSE.md` | Объяснение кода и сценарий защиты |
-| `docs/SUBMISSION.md` | Ветки, Pull Request и сдача отчёта |
-| `docs/TEST_RESULTS.txt` | Результат фактического прогона тестов |
-
-![Окно справочника с тестовыми контактами](docs/images/main-window.png)
+После сборки тесты запускаются командой `ctest --test-dir build --output-on-failure`. Для теста PostgreSQL задаётся `PHONEBOOK_TEST_DSN`; без подключения этот тест пропускается. Программа рассчитана на один работающий экземпляр. Выбор другого хранилища не переносит в него контакты автоматически.

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: phonebook
+      POSTGRES_USER: phonebook
+      POSTGRES_PASSWORD: ${PHONEBOOK_DB_PASSWORD:?Set PHONEBOOK_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phonebook -d phonebook"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

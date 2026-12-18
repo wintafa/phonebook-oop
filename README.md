@@ -16,7 +16,7 @@
 
 Созданы и оставлены открытыми три Pull Request: [архитектура #1](https://github.com/wintafa/phonebook-oop/pull/1), [консоль #2](https://github.com/wintafa/phonebook-oop/pull/2), [Qt и PostgreSQL #3](https://github.com/wintafa/phonebook-oop/pull/3). Не закрывайте их до принятия преподавателем. Подробнее: `docs/SUBMISSION.md`.
 
-Отчёт: [PDF](report/report.pdf), [редактируемый DOCX](report/report.docx). На титульном листе нужно вписать ФИО, группу и преподавателя.
+Отчёт: [PDF](report/report.pdf), [редактируемый DOCX](report/report.docx). Титульный лист заполнен: Лебедев Герман Геннадьевич, группа 5130203/50202, СПбПУ Петра Великого, преподаватель Йовановски Ненад.
 
 Архитектура: `docs/ARCHITECTURE.md`.
 

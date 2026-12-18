@@ -49,7 +49,30 @@ cmake --build build-console --config Release
 
 ## Устройство программы
 
-Ядро содержит модель контакта, проверки данных и операции со справочником. Консоль и Qt используют одно ядро. Интерфейс `IContactRepository` отделяет работу с контактами от записи в файл или БД. Хранилище для Qt выбирается конфигурацией.
+Консоль и Qt используют одно ядро. Хранилище передаётся сервису через `IContactRepository`; для Qt его реализация выбирается конфигурацией.
+
+```mermaid
+classDiagram
+    MainWindow --> PhoneBookService
+    MainWindow --> ContactDialog
+    PhoneBookService --> Validator
+    PhoneBookService --> IContactRepository
+    IContactRepository <|-- FileContactRepository
+    IContactRepository <|-- PostgresContactRepository
+    PhoneBookService o-- Contact
+    Contact *-- PhoneNumber
+```
+
+| Класс | Назначение |
+|---|---|
+| `Contact`, `PhoneNumber` | Данные контакта и список телефонов с типами |
+| `Validator` | Проверка полей, нормализация и календарная проверка даты |
+| `PhoneBookService` | Добавление, изменение, удаление, поиск и сортировка |
+| `IContactRepository` | Общий интерфейс загрузки и сохранения |
+| `FileContactRepository` | Хранение контактов в текстовом файле |
+| `PostgresContactRepository` | Хранение в PostgreSQL, SQL-параметры и транзакции |
+| `AppConfig` | Чтение конфигурации и выбор хранилища |
+| `MainWindow`, `ContactDialog` | Таблица контактов и форма редактирования |
 
 Подробнее: [архитектура](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/ARCHITECTURE.md), [консольное меню](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/CONSOLE.md), [решения реализации](https://github.com/wintafa/phonebook-oop/blob/task/2-qt-postgresql/docs/DEFENSE.md).
 
